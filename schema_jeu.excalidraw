@@ -1,7 +1,7 @@
 {
   "type": "excalidraw",
   "version": 2,
-  "source": "https://excalidraw.com",
+  "source": "https://marketplace.visualstudio.com/items?itemName=pomdtr.excalidraw-editor",
   "elements": [
     {
       "id": "el001",
@@ -24,8 +24,8 @@
         "type": 3
       },
       "seed": 1390851129,
-      "version": 1,
-      "versionNonce": 647892280,
+      "version": 2,
+      "versionNonce": 1185911225,
       "isDeleted": false,
       "boundElements": [
         {
@@ -33,17 +33,18 @@
           "type": "arrow"
         }
       ],
-      "updated": 1,
+      "updated": 1795427238220,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "a0"
     },
     {
       "id": "el002",
       "type": "text",
       "x": 65,
       "y": 88,
-      "width": 253.00000000000003,
-      "height": 25.0,
+      "width": 147.2399139404297,
+      "height": 25,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -56,30 +57,32 @@
       "frameId": null,
       "roundness": null,
       "seed": 1695753999,
-      "version": 1,
-      "versionNonce": 207388625,
+      "version": 23,
+      "versionNonce": 1535206585,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1795427272017,
       "link": null,
       "locked": false,
-      "text": "PERSONNAGES (table SQL)",
-      "originalText": "PERSONNAGES (table SQL)",
+      "text": "PERSONNAGES",
+      "originalText": "PERSONNAGES",
       "fontSize": 20,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top",
       "baseline": 18,
       "containerId": null,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "a1",
+      "autoResize": true
     },
     {
       "id": "el003",
       "type": "text",
       "x": 80,
       "y": 138,
-      "width": 132.0,
-      "height": 175.0,
+      "width": 132,
+      "height": 175,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -92,11 +95,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 311111476,
-      "version": 1,
-      "versionNonce": 404285458,
+      "version": 2,
+      "versionNonce": 707195545,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1795427238220,
       "link": null,
       "locked": false,
       "text": "id : PK\nnom : unique\nattaque\ndefense\npv\n\n(10 lignes)",
@@ -107,7 +110,9 @@
       "verticalAlign": "top",
       "baseline": 18,
       "containerId": null,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "a2",
+      "autoResize": true
     },
     {
       "id": "el004",
@@ -130,8 +135,8 @@
         "type": 3
       },
       "seed": 1570621945,
-      "version": 1,
-      "versionNonce": 249103478,
+      "version": 2,
+      "versionNonce": 636084087,
       "isDeleted": false,
       "boundElements": [
         {
@@ -139,17 +144,18 @@
           "type": "arrow"
         }
       ],
-      "updated": 1,
+      "updated": 1795427238220,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "a3"
     },
     {
       "id": "el005",
       "type": "text",
       "x": 65,
       "y": 438,
-      "width": 220.00000000000003,
-      "height": 25.0,
+      "width": 120.15992736816406,
+      "height": 25,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -162,30 +168,32 @@
       "frameId": null,
       "roundness": null,
       "seed": 922121677,
-      "version": 1,
-      "versionNonce": 161042649,
+      "version": 14,
+      "versionNonce": 204210679,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1795427291355,
       "link": null,
       "locked": false,
-      "text": "MONSTRES (table SQL)",
-      "originalText": "MONSTRES (table SQL)",
+      "text": "MONSTRES ",
+      "originalText": "MONSTRES ",
       "fontSize": 20,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top",
       "baseline": 18,
       "containerId": null,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "a4",
+      "autoResize": true
     },
     {
       "id": "el006",
       "type": "text",
       "x": 80,
       "y": 488,
-      "width": 132.0,
-      "height": 175.0,
+      "width": 132,
+      "height": 175,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -198,11 +206,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 369140571,
-      "version": 1,
-      "versionNonce": 1862494043,
+      "version": 2,
+      "versionNonce": 982309015,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1795427238221,
       "link": null,
       "locked": false,
       "text": "id : PK\nnom : unique\nattaque\ndefense\npv\n\n(10 lignes)",
@@ -213,7 +221,9 @@
       "verticalAlign": "top",
       "baseline": 18,
       "containerId": null,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "a5",
+      "autoResize": true
     },
     {
       "id": "el007",
@@ -236,8 +246,8 @@
         "type": 3
       },
       "seed": 1796035740,
-      "version": 1,
-      "versionNonce": 300026768,
+      "version": 2,
+      "versionNonce": 599515225,
       "isDeleted": false,
       "boundElements": [
         {
@@ -249,17 +259,18 @@
           "type": "arrow"
         }
       ],
-      "updated": 1,
+      "updated": 1795427238221,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "a6"
     },
     {
       "id": "el008",
       "type": "text",
       "x": 505,
       "y": 88,
-      "width": 286.0,
-      "height": 25.0,
+      "width": 286,
+      "height": 25,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -272,11 +283,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 1033639717,
-      "version": 1,
-      "versionNonce": 389609434,
+      "version": 2,
+      "versionNonce": 1857269175,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1795427238221,
       "link": null,
       "locked": false,
       "text": "EQUIPE (en mémoire Python)",
@@ -287,7 +298,9 @@
       "verticalAlign": "top",
       "baseline": 18,
       "containerId": null,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "a7",
+      "autoResize": true
     },
     {
       "id": "el009",
@@ -295,7 +308,7 @@
       "x": 520,
       "y": 138,
       "width": 242.00000000000003,
-      "height": 125.0,
+      "height": 125,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -308,11 +321,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 1823296039,
-      "version": 1,
-      "versionNonce": 253877687,
+      "version": 2,
+      "versionNonce": 1240493369,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1795427238221,
       "link": null,
       "locked": false,
       "text": "3 personnages max\nsans doublon\n\nretirer le dernier : 0\nvalidation o/n",
@@ -323,7 +336,9 @@
       "verticalAlign": "top",
       "baseline": 18,
       "containerId": null,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "a8",
+      "autoResize": true
     },
     {
       "id": "el010",
@@ -346,8 +361,8 @@
         "type": 3
       },
       "seed": 531725348,
-      "version": 1,
-      "versionNonce": 958804058,
+      "version": 2,
+      "versionNonce": 1568857815,
       "isDeleted": false,
       "boundElements": [
         {
@@ -363,17 +378,18 @@
           "type": "arrow"
         }
       ],
-      "updated": 1,
+      "updated": 1795427238221,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "a9"
     },
     {
       "id": "el011",
       "type": "text",
       "x": 505,
       "y": 438,
-      "width": 165.0,
-      "height": 25.0,
+      "width": 165,
+      "height": 25,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -386,11 +402,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 265695474,
-      "version": 1,
-      "versionNonce": 1703729685,
+      "version": 2,
+      "versionNonce": 1472224793,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1795427238221,
       "link": null,
       "locked": false,
       "text": "COMBAT (vagues)",
@@ -401,15 +417,17 @@
       "verticalAlign": "top",
       "baseline": 18,
       "containerId": null,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "aA",
+      "autoResize": true
     },
     {
       "id": "el012",
       "type": "text",
       "x": 520,
       "y": 488,
-      "width": 286.0,
-      "height": 125.0,
+      "width": 286,
+      "height": 125,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -422,11 +440,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 212984477,
-      "version": 1,
-      "versionNonce": 949539217,
+      "version": 2,
+      "versionNonce": 1234103287,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1795427238221,
       "link": null,
       "locked": false,
       "text": "vague n : 1 monstre\npersos attaquent d'abord\npuis le monstre cible\nun perso au hasard\nfin : tous les persos K.O.",
@@ -437,7 +455,9 @@
       "verticalAlign": "top",
       "baseline": 18,
       "containerId": null,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "aB",
+      "autoResize": true
     },
     {
       "id": "el013",
@@ -460,8 +480,8 @@
         "type": 3
       },
       "seed": 200071089,
-      "version": 1,
-      "versionNonce": 571981486,
+      "version": 2,
+      "versionNonce": 203371257,
       "isDeleted": false,
       "boundElements": [
         {
@@ -469,17 +489,18 @@
           "type": "arrow"
         }
       ],
-      "updated": 1,
+      "updated": 1795427238221,
       "link": null,
-      "locked": false
+      "locked": false,
+      "index": "aC"
     },
     {
       "id": "el014",
       "type": "text",
       "x": 945,
       "y": 268,
-      "width": 198.00000000000003,
-      "height": 25.0,
+      "width": 370.3197937011719,
+      "height": 25,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -492,30 +513,32 @@
       "frameId": null,
       "roundness": null,
       "seed": 1243862423,
-      "version": 1,
-      "versionNonce": 1800188483,
+      "version": 15,
+      "versionNonce": 1945444311,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1795427846640,
       "link": null,
       "locked": false,
-      "text": "SCORES (table SQL)",
-      "originalText": "SCORES (table SQL)",
+      "text": "SAUVEGARDE = SCORES (table SQL)",
+      "originalText": "SAUVEGARDE = SCORES (table SQL)",
       "fontSize": 20,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top",
       "baseline": 18,
       "containerId": null,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "aD",
+      "autoResize": true
     },
     {
       "id": "el015",
       "type": "text",
       "x": 960,
       "y": 318,
-      "width": 231.00000000000003,
-      "height": 150.0,
+      "width": 319.6397705078125,
+      "height": 175,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -528,22 +551,24 @@
       "frameId": null,
       "roundness": null,
       "seed": 619570853,
-      "version": 1,
-      "versionNonce": 505913793,
+      "version": 9,
+      "versionNonce": 1086996663,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1795427921590,
       "link": null,
       "locked": false,
-      "text": "id : PK\njoueur\nvagues\ndate\n\n(historique conservé)",
-      "originalText": "id : PK\njoueur\nvagues\ndate\n\n(historique conservé)",
+      "text": "id : PK\njoueur (nom)\nvagues survécues\ndate\n(sauvegardé à la fin de\nchaque partie, même si abandon)\n",
+      "originalText": "id : PK\njoueur (nom)\nvagues survécues\ndate\n(sauvegardé à la fin de\nchaque partie, même si abandon)\n",
       "fontSize": 20,
       "fontFamily": 1,
       "textAlign": "left",
       "verticalAlign": "top",
       "baseline": 18,
       "containerId": null,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "aE",
+      "autoResize": true
     },
     {
       "id": "el016",
@@ -566,11 +591,11 @@
         "type": 2
       },
       "seed": 1324919353,
-      "version": 1,
-      "versionNonce": 776213900,
+      "version": 2,
+      "versionNonce": 350198327,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1795427238221,
       "link": null,
       "locked": false,
       "points": [
@@ -595,15 +620,16 @@
         "gap": 4
       },
       "startArrowhead": null,
-      "endArrowhead": "arrow"
+      "endArrowhead": "arrow",
+      "index": "aF"
     },
     {
       "id": "el017",
       "type": "text",
-      "x": 385.0,
-      "y": 205.0,
-      "width": 88.0,
-      "height": 20.0,
+      "x": 385,
+      "y": 205,
+      "width": 88,
+      "height": 20,
       "angle": 0,
       "strokeColor": "#555555",
       "backgroundColor": "transparent",
@@ -616,11 +642,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 442620899,
-      "version": 1,
-      "versionNonce": 806899910,
+      "version": 2,
+      "versionNonce": 1579649209,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1795427238221,
       "link": null,
       "locked": false,
       "text": "choix de 3",
@@ -631,7 +657,9 @@
       "verticalAlign": "top",
       "baseline": 14,
       "containerId": null,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "aG",
+      "autoResize": true
     },
     {
       "id": "el018",
@@ -654,11 +682,11 @@
         "type": 2
       },
       "seed": 1599435268,
-      "version": 1,
-      "versionNonce": 418461139,
+      "version": 2,
+      "versionNonce": 545078103,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1795427238221,
       "link": null,
       "locked": false,
       "points": [
@@ -683,15 +711,16 @@
         "gap": 4
       },
       "startArrowhead": null,
-      "endArrowhead": "arrow"
+      "endArrowhead": "arrow",
+      "index": "aH"
     },
     {
       "id": "el019",
       "type": "text",
-      "x": 360.0,
-      "y": 555.0,
+      "x": 360,
+      "y": 555,
       "width": 149.60000000000002,
-      "height": 20.0,
+      "height": 20,
       "angle": 0,
       "strokeColor": "#555555",
       "backgroundColor": "transparent",
@@ -704,11 +733,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 269676600,
-      "version": 1,
-      "versionNonce": 255985077,
+      "version": 2,
+      "versionNonce": 495454617,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1795427238221,
       "link": null,
       "locked": false,
       "text": "monstre aléatoire",
@@ -719,7 +748,9 @@
       "verticalAlign": "top",
       "baseline": 14,
       "containerId": null,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "aI",
+      "autoResize": true
     },
     {
       "id": "el020",
@@ -742,11 +773,11 @@
         "type": 2
       },
       "seed": 884585952,
-      "version": 1,
-      "versionNonce": 2132084005,
+      "version": 2,
+      "versionNonce": 1711913079,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1795427238221,
       "link": null,
       "locked": false,
       "points": [
@@ -771,15 +802,16 @@
         "gap": 4
       },
       "startArrowhead": null,
-      "endArrowhead": "arrow"
+      "endArrowhead": "arrow",
+      "index": "aJ"
     },
     {
       "id": "el021",
       "type": "text",
-      "x": 660.0,
-      "y": 400.0,
+      "x": 660,
+      "y": 400,
       "width": 52.800000000000004,
-      "height": 20.0,
+      "height": 20,
       "angle": 0,
       "strokeColor": "#555555",
       "backgroundColor": "transparent",
@@ -792,11 +824,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 1836494975,
-      "version": 1,
-      "versionNonce": 1349251824,
+      "version": 2,
+      "versionNonce": 585461369,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1795427238221,
       "link": null,
       "locked": false,
       "text": "équipe",
@@ -807,7 +839,9 @@
       "verticalAlign": "top",
       "baseline": 14,
       "containerId": null,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "aK",
+      "autoResize": true
     },
     {
       "id": "el022",
@@ -830,11 +864,11 @@
         "type": 2
       },
       "seed": 1999744785,
-      "version": 1,
-      "versionNonce": 1946412081,
+      "version": 2,
+      "versionNonce": 2068418967,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1795427238221,
       "link": null,
       "locked": false,
       "points": [
@@ -859,15 +893,16 @@
         "gap": 4
       },
       "startArrowhead": null,
-      "endArrowhead": "arrow"
+      "endArrowhead": "arrow",
+      "index": "aL"
     },
     {
       "id": "el023",
       "type": "text",
-      "x": 917.0,
+      "x": 917,
       "y": 584.5,
-      "width": 132.0,
-      "height": 40.0,
+      "width": 132,
+      "height": 40,
       "angle": 0,
       "strokeColor": "#555555",
       "backgroundColor": "transparent",
@@ -880,11 +915,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 1552984409,
-      "version": 1,
-      "versionNonce": 1287489454,
+      "version": 2,
+      "versionNonce": 1694709593,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1795427238221,
       "link": null,
       "locked": false,
       "text": "nb de vagues\n+ nom du joueur",
@@ -895,7 +930,9 @@
       "verticalAlign": "top",
       "baseline": 14,
       "containerId": null,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "aM",
+      "autoResize": true
     },
     {
       "id": "el024",
@@ -903,7 +940,7 @@
       "x": 60,
       "y": 760,
       "width": 752.4000000000001,
-      "height": 45.0,
+      "height": 45,
       "angle": 0,
       "strokeColor": "#1e1e1e",
       "backgroundColor": "transparent",
@@ -916,11 +953,11 @@
       "frameId": null,
       "roundness": null,
       "seed": 1066984056,
-      "version": 1,
-      "versionNonce": 772092315,
+      "version": 2,
+      "versionNonce": 1232160439,
       "isDeleted": false,
       "boundElements": [],
-      "updated": 1,
+      "updated": 1795427238221,
       "link": null,
       "locked": false,
       "text": "Règle des dégâts : dégâts = ATK de l'attaquant - DEF de la cible (minimum 0)\nClassement : top 3 trié par vagues (décroissant) puis date (croissante)",
@@ -931,7 +968,9 @@
       "verticalAlign": "top",
       "baseline": 16,
       "containerId": null,
-      "lineHeight": 1.25
+      "lineHeight": 1.25,
+      "index": "aN",
+      "autoResize": true
     }
   ],
   "appState": {
