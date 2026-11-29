@@ -1,4 +1,4 @@
-from consumable import Consumable
+from Consumable import Consumable
 
 TEAM_SIZE = 3
 
@@ -7,21 +7,18 @@ class Player:
 
 	def __init__(self, name):
 		self.name = name
-		self.score = 0                  # nombre de vagues survécues
-		self.team = []                  # liste de Character
-		self.inventory = []             # liste d'Item
+		self.score = 0
+		self.team = []
+		self.inventory = []
 
-	# Démarre une équipe vide
 	def CreateTeam(self):
 		self.team = []
 
-	# Prend le perso numéro index dans available et l'ajoute à l'équipe
-	def PickCharacter(self, available, index):
-		if len(self.team) >= TEAM_SIZE:
-			raise ValueError("L'équipe est déjà complète")
-		perso = available.pop(index)
-		self.team.append(perso)
-		return perso
+	# Ajoute le perso choisi à l'équipe (si elle n'est pas complète)
+	def PickCharacter(self, character):
+		if len(self.team) < TEAM_SIZE:
+			self.team.append(character)
+		return character
 
 	def IsTeamAlive(self):
 		for perso in self.team:
@@ -32,19 +29,16 @@ class Player:
 	def CheckInventory(self):
 		return self.inventory
 
-	# Consumable : utilisé puis supprimé de l'inventaire
-	# Equipable : équipé (l'ancien objet de l'emplacement retourne dans l'inventaire)
+	# Consumable : utilisé puis retiré de l'inventaire
+	# Equipable : équipé (l'ancien objet du même emplacement retourne dans l'inventaire)
 	def UseItem(self, item, target):
-		if item not in self.inventory:
-			raise ValueError(f"{item.name} n'est pas dans l'inventaire")
-		self.inventory.remove(item)
-
-		if isinstance(item, Consumable):
-			return item.Use(target)
-
-		ancien = target.GetEquipment(item.item_type)
-		if ancien is not None:
-			target.UnequipItem(ancien)
-			self.inventory.append(ancien)
-		target.EquipItem(item)
-		return f"{target.name} équipe {item.name}"
+		if item in self.inventory:
+			self.inventory.remove(item)
+			if isinstance(item, Consumable):
+				item.Use(target)
+			else:
+				ancien = target.GetEquipment(item.item_type)
+				if ancien is not None:
+					target.UnequipItem(ancien)
+					self.inventory.append(ancien)
+				target.EquipItem(item)

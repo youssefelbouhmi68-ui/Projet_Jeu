@@ -1,181 +1,185 @@
-"""
-game.py
-Création de l'équipe et boucle de combat par vagues.
-"""
 
-import random
-
-from models import Personnage, Monstre, Equipe
-from utils import (
-    get_tous_personnages,
-    get_monstre_aleatoire,
-    sauvegarder_score,
-    get_rang,
-    afficher_liste_personnages,
-    afficher_equipe,
-    barre_pv,
-    saisir_entier,
-    demander_confirmation,
-    pause,
-    ErreurBaseDeDonnees,
-    SEPARATEUR,
-    LIGNE,
-)
-
-TAILLE_EQUIPE = 3
-
-
-# ── Création d'équipe ────────────────────────────────────────────────────────
-
-def creer_equipe():
-    """Le joueur compose son équipe de 3 personnages (sans doublon)."""
-    tous = get_tous_personnages()
-    if len(tous) < TAILLE_EQUIPE:
-        raise ErreurBaseDeDonnees("Pas assez de personnages en base. Lance : python db_init.py")
-
-    while True:
-        equipe = Equipe(TAILLE_EQUIPE)
-
-        while not equipe.est_complete():
-            afficher_equipe(equipe)
-            afficher_liste_personnages(tous, equipe)
-            print(f"  Slot {len(equipe) + 1}/{TAILLE_EQUIPE} — choisis un personnage "
-                  f"(1-{len(tous)}), ou 0 pour retirer le dernier ajouté.")
-            choix = saisir_entier("  > ", 0, len(tous))
-
-            if choix == 0:
-                retire = equipe.retirer_dernier()
-                print(f"  ↩️  {retire.nom} retiré de l'équipe." if retire
-                      else "  ⚠️  L'équipe est vide, rien à retirer.")
-                continue
-
-            data = tous[choix - 1]
-            if equipe.contient(data["nom"]):
-                print(f"  ⚠️  {data['nom']} est déjà dans ton équipe. Choisis-en un autre.")
-                continue
-
-            perso = Personnage.depuis_dict(data)
-            equipe.ajouter(perso)
-            print(f"  ✅  {perso.nom} ajouté à l'équipe !")
-
-        print("\n" + SEPARATEUR)
-        afficher_equipe(equipe, titre="⚔️  Équipe finale")
-        print(SEPARATEUR)
-        if demander_confirmation("  Valider cette équipe ? (o/n) : "):
-            return equipe
-        print("  🔄 On recommence la composition de l'équipe.")
-
-
-# ── Combat ───────────────────────────────────────────────────────────────────
-
-def _afficher_etat_combat(equipe, monstre, vague):
-    print(f"\n{LIGNE}")
-    print(f"  🌊 VAGUE {vague}")
-    print(LIGNE)
-    print(f"  👹 Monstre : {monstre}")
-    print(f"     {barre_pv(monstre)}")
-    print(LIGNE)
-    print("  🗡️  Ton équipe :")
-    for p in equipe.personnages:
-        etat = barre_pv(p) if p.est_vivant() else "💀 K.O."
-        print(f"     {p.nom:<12} {p.pv:>4}/{p.pv_max:<4} PV  {etat}")
-    print(LIGNE)
-
-
-def combat_bloque(equipe, monstre):
-    """
-    Vrai si plus personne ne peut blesser personne (ATK <= DEF des deux côtés) :
-    sans ce garde-fou, le combat tournerait à l'infini.
-    """
-    vivants = equipe.membres_vivants()
-    return (all(p.degats_contre(monstre) == 0 for p in vivants)
-            and all(monstre.degats_contre(p) == 0 for p in vivants))
-
-
-def combattre_vague(equipe, monstre, vague, attendre=True):
-    """
-    Résout un combat entre l'équipe et le monstre.
-    Les personnages attaquent avant le monstre.
-    Retourne True si l'équipe gagne, False si elle est vaincue.
-    """
-    _afficher_etat_combat(equipe, monstre, vague)
-    if attendre:
-        pause("\n  [Appuie sur Entrée pour commencer le combat...]")
-
-    tour = 0
-    while monstre.est_vivant() and equipe.est_en_vie():
-        if combat_bloque(equipe, monstre):
-            print(f"\n  🛡️  Personne ne peut blesser l'autre : {monstre.nom} abandonne et s'enfuit !")
-            return True
-
-        tour += 1
-        print(f"\n  ── Tour {tour} ──")
-
-        # Phase 1 : chaque personnage vivant attaque le monstre
-        for perso in equipe.membres_vivants():
-            degats = perso.attaquer(monstre)
-            print(f"  ⚔️  {perso.nom} inflige {degats} dégâts → {monstre.nom} : {monstre.pv} PV")
-            if not monstre.est_vivant():
-                break
-
-        if not monstre.est_vivant():
-            break
-
-        # Phase 2 : le monstre attaque un personnage vivant au hasard
-        cible = random.choice(equipe.membres_vivants())
-        degats = monstre.attaquer(cible)
-        print(f"  💥 {monstre.nom} attaque {cible.nom} → {degats} dégâts "
-              f"({cible.nom} : {cible.pv} PV)")
-        if not cible.est_vivant():
-            print(f"  💀 {cible.nom} est hors combat !")
-
-    if not monstre.est_vivant():
-        print(f"\n  🎉 Victoire ! {monstre.nom} est vaincu en {tour} tour(s) !")
-        return True
-
-    print("\n  💀 Défaite... Toute l'équipe a été vaincue.")
-    return False
-
-
-# ── Partie complète ──────────────────────────────────────────────────────────
-
-def lancer_partie(nom_joueur):
-    """Lance une partie : création d'équipe puis vagues infinies jusqu'à la défaite."""
-    print(f"\n  Bienvenue, {nom_joueur} ! Compose ton équipe.")
-    equipe = creer_equipe()
-
-    vagues_survecues = 0
-    abandon = False
-    print("\n  🚀 Le combat commence ! (Ctrl+C pour abandonner — ton score sera gardé)")
-
-    try:
-        while True:
-            vague = vagues_survecues + 1
-            monstre = Monstre.depuis_dict(get_monstre_aleatoire())
-
-            if not combattre_vague(equipe, monstre, vague):
-                break  # défaite
-
-            vagues_survecues += 1
-            print(f"\n  🌟 Tu as survécu à la vague {vague} ! "
-                  f"Vagues survécues : {vagues_survecues}")
-            pause("  [Appuie sur Entrée pour la prochaine vague...]")
-    except KeyboardInterrupt:
-        abandon = True
-        print("\n\n  🏳️  Partie abandonnée.")
-
-    # ── Fin de partie ────────────────────────────────────────────────────────
-    sauvegarder_score(nom_joueur, vagues_survecues)
-    rang, total = get_rang(vagues_survecues)
-    rang_txt = "1er" if rang == 1 else f"{rang}e"
-
-    print(f"\n{SEPARATEUR}")
-    print(f"  🏁 Partie terminée{' (abandon)' if abandon else ''}, {nom_joueur} !")
-    print(f"     Ton score : {vagues_survecues} vague(s) survécue(s)")
-    print(f"     Classement : {rang_txt} sur {total} partie(s) jouée(s)")
-    if rang == 1 and vagues_survecues > 0:
-        print("     🏆 NOUVEAU RECORD !")
-    print("  ✅  Score sauvegardé.")
-    print(SEPARATEUR)
-
-    return vagues_survecues
+import os
+import pymongo
+ 
+import vue as Vue
+from Affichage import Affichage
+from character import Character
+from Enemy import Enemy
+from equipable import Equipable
+from Consumable import Consumable
+from Player import Player, TEAM_SIZE
+from vague import Vague
+ 
+affichage = Affichage()
+ 
+ 
+# Dictionnaire nom -> Item (collections items et rarities de la base)
+def creer_items(db):
+	taux = {}
+	for rarete in db["rarities"].find():
+		taux[rarete["name"]] = int(rarete["drop_rate"] * 100)
+ 
+	items = {}
+	for doc in db["items"].find():
+		if doc["consumable"]:
+			items[doc["name"]] = Consumable(doc["name"], "", taux[doc["rarity"]],
+											doc["rarity"], doc["item_type"], doc["effect"])
+		else:
+			items[doc["name"]] = Equipable(doc["name"], "", taux[doc["rarity"]],
+										   doc["rarity"], doc["item_type"], doc["effect"])
+	return items
+ 
+ 
+class Game:
+ 
+	def __init__(self):
+		self.player = None
+		self.mongoClient = pymongo.MongoClient(os.getenv("MONGO_URL"))
+		self.vague = Vague()
+ 
+	# Menu principal puis boucle de jeu
+	def LaunchGame(self):
+		db = self.mongoClient["game_db"]
+		items = creer_items(db)
+ 
+		while True:
+			# ── Menu ──
+			self.player = None
+			while self.player is None:
+				choix = affichage.DisplayVue(Vue.VueEcranTitre)
+				if choix == 1:
+					nom = input("Entrez le nom du joueur: ").strip()
+					while len(nom) < 3 or len(nom) > 20 or db["scores"].find_one({"player_name": nom}):
+						print("Nom invalide ou déjà utilisé, veuillez réessayer.")
+						nom = input("Entrez le nom du joueur: ").strip()
+					self.player = Player(nom)
+					self.vague = Vague()
+ 
+					persos_dispo = []
+					for doc in db["characters"].find():
+						persos_dispo.append(Character(doc["name"], doc["hp"], doc["attack"], doc["defense"]))
+ 
+					self.player.CreateTeam()
+					while len(self.player.team) < TEAM_SIZE:
+						index = affichage.DisplayVue(lambda: Vue.VueSelectionEquipe(self.player.team, persos_dispo))
+						self.player.PickCharacter(persos_dispo.pop(index))
+				elif choix == 2:
+					self.LoadGame()
+				elif choix == 3:
+					self.ShowLeaderboard()
+				else:
+					self.Exit()
+ 
+			# ── Les vagues, jusqu'à la défaite ──
+			while self.player.IsTeamAlive():
+				if len(self.vague.monsters) == 0:
+					numero = (self.vague.vague_actuel - 1) % 30 + 1
+					vague_doc = db["vagues"].find_one({"start_number": {"$lte": numero},
+													   "end_number": {"$gte": numero}})
+					for monstre in vague_doc["monsters"]:
+						noms = monstre["dropable"]
+						monstre["dropable"] = []
+						for nom in noms:
+							monstre["dropable"].append(items[nom])
+					self.vague.PickEnemies(vague_doc)
+				self.SaveGame()
+ 
+				victoire = self.vague.PlayVague(self.player)
+				if victoire:
+					butin = []
+					for monstre in self.vague.monsters:
+						butin += monstre.DropLoot()
+					noms_butin = []
+					for item in butin:
+						self.player.inventory.append(item)
+						noms_butin.append(item.name)
+					if len(noms_butin) > 0:
+						texte = "Butin : " + ", ".join(noms_butin)
+					else:
+						texte = "Butin : rien"
+					affichage.DisplayVue(lambda: Vue.VueInfoTour(self.player.team, texte, self.vague.monsters))
+ 
+					self.player.score += 1
+					self.vague.vague_actuel += 1
+					self.vague.monsters = []
+ 
+			# ── Défaite : on enregistre le score ──
+			affichage.DisplayVue(Vue.VueGameOver)
+			db["scores"].insert_one({"player_name": self.player.name, "score": self.player.score})
+ 
+	# Charge une sauvegarde dans self.player et self.vague (self.player reste None si on annule)
+	def LoadGame(self):
+		db = self.mongoClient["game_db"]
+		saves = list(db["saves"].find())
+		if len(saves) == 0:
+			affichage.ShowError("Aucune sauvegarde disponible.")
+			return
+ 
+		index = affichage.DisplayVue(lambda: Vue.VueChargerSauvegarde(saves))
+		if index is None:
+			return
+		save = saves[index]
+		items = creer_items(db)
+ 
+		player = Player(save["player_name"])
+		player.score = save["score"]
+		for s in save["equipe"]:
+			doc = db["characters"].find_one({"name": s["name"]})
+			perso = Character(doc["name"], doc["hp"], doc["attack"], doc["defense"])
+			for nom in s["equipement"]:
+				perso.EquipItem(items[nom])
+			perso.hp = s["hp"]
+			player.team.append(perso)
+		for nom in save["inventaire"]:
+			player.inventory.append(items[nom])
+ 
+		vague = Vague()
+		vague.vague_actuel = save["score"] + 1
+		for s in save["monsters"]:
+			doc = db["monsters"].find_one({"name": s["name"]})
+			dropables = []
+			for nom in doc["dropable"]:
+				dropables.append(items[nom])
+			monstre = Enemy(doc["name"], doc["hp"], doc["attack"], doc["defense"], dropables)
+			monstre.hp = s["hp"]
+			vague.monsters.append(monstre)
+ 
+		self.player = player
+		self.vague = vague
+ 
+	# Enregistre la sauvegarde du joueur (remplace l'ancienne)
+	def SaveGame(self):
+		equipe = []
+		for perso in self.player.team:
+			noms_equipement = []
+			for item in perso.equipement:
+				noms_equipement.append(item.name)
+			equipe.append({"name": perso.name, "hp": perso.hp, "equipement": noms_equipement})
+ 
+		monsters = []
+		for monstre in self.vague.monsters:
+			monsters.append({"name": monstre.name, "hp": monstre.hp})
+ 
+		inventaire = []
+		for item in self.player.inventory:
+			inventaire.append(item.name)
+ 
+		db = self.mongoClient["game_db"]
+		db["saves"].delete_one({"player_name": self.player.name})
+		db["saves"].insert_one({
+			"player_name": self.player.name,
+			"score": self.player.score,
+			"equipe": equipe,
+			"monsters": monsters,
+			"inventaire": inventaire
+		})
+ 
+	def ShowLeaderboard(self):
+		scores = self.mongoClient["game_db"]["scores"]
+		affichage.DisplayVue(lambda: Vue.VueLeaderboard(scores))
+ 
+	def Exit(self):
+		self.mongoClient.close()
+		affichage.DisplayVue(Vue.VueQuitter)
+		exit()

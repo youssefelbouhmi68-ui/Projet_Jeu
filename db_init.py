@@ -1,6 +1,6 @@
 import os
 import pymongo
-from model import *
+from models import *
 # Dictionnaire des personnages et leurs statistiques
 CharacterList = [CharacterDB.__dict__() for CharacterDB in [
 	CharacterDB(name="Guerrier", hp=100, defense=10, attack=15),
@@ -147,7 +147,8 @@ DifficultyList = [difficulty.__dict__() for difficulty in [
 	           defense_multiplier=2.8, item_multiplier=1.8)
 ]]
 print("Initializing database...")
-client: pymongo.MongoClient = pymongo.MongoClient(os.getenv("MONGO_URL"))
+mongo_url = os.getenv("MONGO_URL", "mongodb://localhost:27017/")
+client: pymongo.MongoClient = pymongo.MongoClient(mongo_url)
 print("Connected to MongoDB.")
 print("Selecting database...")
 database = client["game_db"]

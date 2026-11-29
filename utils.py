@@ -221,19 +221,7 @@ def afficher_equipe(equipe, titre="📋 Équipe actuelle"):
     # Liste des personnages (utilise la méthode __str__ de Equipe)
     print(str(equipe))
 
-
-# Construit une barre de vie en texte
-def barre_pv(combattant, largeur=20):
-    """Barre de vie textuelle, ex : ██████████░░░░░░░░░░"""
-    # Nombre de carrés pleins proportionnel aux PV restants
-    plein = round(largeur * combattant.pv / combattant.pv_max) if combattant.pv_max else 0
-    # S'il reste des PV, on affiche au moins un carré plein
-    if combattant.pv > 0:
-        plein = max(1, plein)
-    # Carrés pleins puis carrés vides pour compléter la largeur
-    return "█" * plein + "░" * (largeur - plein)
-
-
+    
 # ── Saisies utilisateur sécurisées ───────────────────────────────────────────
 
 # Version sécurisée de input()
