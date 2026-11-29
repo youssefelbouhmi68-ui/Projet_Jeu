@@ -15,6 +15,7 @@ classDiagram
     Enemy o-- "*" Item : dropables
     Character o-- "*" Equipable : equipement
     Game ..> Affichage : utilise
+    Vague ..> Affichage : utilise
     Affichage ..> Vue : affiche
 
     class Game {
@@ -31,8 +32,8 @@ classDiagram
     class Vague {
         +int vague_actuel
         +List~Enemy~ monsters
-        +PickEnemies(vague: Vague)
-        +PlayVague()
+        +PickEnemies(vague: Dictionary)
+        +PlayVague(player: Player) bool
         +GetDifficulty() int
     }
 
@@ -42,10 +43,10 @@ classDiagram
         +List~Character~ team
         +List~Item~ inventory
         +CreateTeam()
-        +PickCharacter() Character
+        +PickCharacter(character: Character) Character
         +IsTeamAlive() bool
-        +CheckInventory()
-        +UseItem(item: Item)
+        +CheckInventory() List~Item~
+        +UseItem(item: Item, target: Character)
     }
 
     class Entity {
@@ -59,25 +60,29 @@ classDiagram
         +TakeDamage(amount: int)
         +Heal(amount: int)
         +Attack(target: Entity)
-        +PlayTurn()*
+        +PlayTurn(target: Entity)*
     }
 
     class Enemy {
         +List~Item~ dropables
-        +DropLoot() List~Item~
-        +PlayTurn() «override»
+        +DropLoot(multiplicateur: float) List~Item~
+        +PlayTurn(target: Entity) «override»
     }
 
     class Character {
         +List~Equipable~ equipement
+        +int baseAttack
+        +int baseDefense
+        +int baseMaxHp
         +/attack: int
         +/defense: int
+        +/maxHp: int
         +EquipItem(item: Equipable)
         +UnequipItem(item: Equipable)
         +IsSlotAvailable(slot_name: String) bool
         +GetEquipment(slot_name: String) Equipable
         +ProjectDamage(target: Entity) int
-        +PlayTurn() «override»
+        +PlayTurn(target: Entity) «override»
     }
 
     class Item {
@@ -114,7 +119,7 @@ classDiagram
         +VueEcranTitre()
         +VueLeaderboard(scores: Scores)
         +VueGameOver()
-        +VueChargerSauvegarde()
+        +VueChargerSauvegarde(saves: List)
         +VueQuitter()
     }
 ```
