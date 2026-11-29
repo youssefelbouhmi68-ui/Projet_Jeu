@@ -1,8 +1,8 @@
 import os
 import pymongo
-from model import *
+from models import *
 # Dictionnaire des personnages et leurs statistiques
-CharacterList = [CharacterDB.__dict__() for CharacterDB in [
+CharacterList = [perso.to_dict() for perso in [
 	CharacterDB(name="Guerrier", hp=100, defense=10, attack=15),
 	CharacterDB(name="Mage", hp=80, defense=5, attack=20),
 	CharacterDB(name="Archer", hp=90, defense=7, attack=18),
@@ -24,54 +24,54 @@ CharacterList = [CharacterDB.__dict__() for CharacterDB in [
 print("CharacterList initialized.")
 print(CharacterList)
 ItemList = [
-	Item(name="Potion de soin", item_type="consommable",
-	     rarity="commune", effect={"hp": 50}, consumable=True),
-	Item(name="Épée en fer rouillée", item_type="arme", rarity="commune",
-	     effect={"attack": 5}, consumable=False),
-	Item(name="Bouclier en bois", item_type="armure",
-	     rarity="commune", effect={"defense": 3}, consumable=False),
-	Item(name="Anneau magique", item_type="accessoire", rarity="rare",
-	     effect={"attack": 10, "defense": 5}, consumable=False),
-	Item(name="Bouclier en acier", item_type="armure", rarity="rare",
-	     effect={"defense": 10}, consumable=False),
-	Item(name="Arc long", item_type="arme", rarity="rare",
-	     effect={"attack": 12}, consumable=False),
-	Item(name="Dague empoisonnée", item_type="arme", rarity="épique",
-	     effect={"attack": 20}, consumable=False),
-	Item(name="Bouclier en mithril", item_type="armure", rarity="épique",
-	     effect={"defense": 20}, consumable=False),
-	Item(name="Excalibur", item_type="arme", rarity="légendaire",
-	     effect={"attack": 150, "defense": -50}, consumable=False),
-	Item(name="Cape d'invisibilité", item_type="armure", rarity="épique",
-	     effect={"defense": 20}, consumable=False),
-	Item(name="Bottes de vitesse", item_type="armure", rarity="rare",
-	     effect={"defense": 5, "attack": 5}, consumable=False),
-	Item(name="Lame Vorpaline", item_type="arme", rarity="légendaire",
-	     effect={"attack": 200, "defense": -500}, consumable=False),
-	Item(name="Grande potion de soin", item_type="consommable",
-	     rarity="rare", effect={"hp": 150}, consumable=True),
-	Item(name="Élixir de force", item_type="consommable",
-	     rarity="rare", effect={"attack": 10}, consumable=True),
-	Item(name="Hache de guerre", item_type="arme", rarity="rare",
-	     effect={"attack": 15}, consumable=False),
-	Item(name="Casque en fer", item_type="armure", rarity="commune",
-	     effect={"defense": 4}, consumable=False),
-	Item(name="Amulette du dragon", item_type="accessoire", rarity="épique",
-	     effect={"attack": 15, "defense": 15}, consumable=False),
-	Item(name="Bâton de l'archimage", item_type="arme", rarity="légendaire",
-	     effect={"attack": 120, "hp": 50}, consumable=False)
+	Item(name="Potion de soin", description="Une petite fiole rouge qui referme les blessures.",
+	     item_type="consommable", rarity="commune", effect={"hp": 50}, consumable=True),
+	Item(name="Épée en fer rouillée", description="Une vieille lame, mais elle coupe encore.",
+	     item_type="arme", rarity="commune", effect={"attack": 5}, consumable=False),
+	Item(name="Bouclier en bois", description="Un simple bouclier de planches.",
+	     item_type="armure", rarity="commune", effect={"defense": 3}, consumable=False),
+	Item(name="Anneau magique", description="Un anneau qui renforce son porteur.",
+	     item_type="accessoire", rarity="rare", effect={"attack": 10, "defense": 5}, consumable=False),
+	Item(name="Bouclier en acier", description="Un bouclier solide forgé en acier.",
+	     item_type="armure", rarity="rare", effect={"defense": 10}, consumable=False),
+	Item(name="Arc long", description="Un grand arc qui tire loin et fort.",
+	     item_type="arme", rarity="rare", effect={"attack": 12}, consumable=False),
+	Item(name="Dague empoisonnée", description="Une lame enduite d'un poison mortel.",
+	     item_type="arme", rarity="épique", effect={"attack": 20}, consumable=False),
+	Item(name="Bouclier en mithril", description="Léger comme une plume, dur comme le diamant.",
+	     item_type="armure", rarity="épique", effect={"defense": 20}, consumable=False),
+	Item(name="Excalibur", description="L'épée légendaire, mais elle laisse la garde ouverte.",
+	     item_type="arme", rarity="légendaire", effect={"attack": 150, "defense": -50}, consumable=False),
+	Item(name="Cape d'invisibilité", description="Les ennemis ont du mal à vous toucher.",
+	     item_type="armure", rarity="épique", effect={"defense": 20}, consumable=False),
+	Item(name="Bottes de vitesse", description="Pour frapper et esquiver plus vite.",
+	     item_type="armure", rarity="rare", effect={"defense": 5, "attack": 5}, consumable=False),
+	Item(name="Lame Vorpaline", description="Une lame maudite qui laisse son porteur sans défense.",
+	     item_type="arme", rarity="légendaire", effect={"attack": 200, "defense": -500}, consumable=False),
+	Item(name="Grande potion de soin", description="Une grande fiole qui soigne les blessures graves.",
+	     item_type="consommable", rarity="rare", effect={"hp": 150}, consumable=True),
+	Item(name="Élixir de force", description="Augmente l'attaque pour le reste de la partie.",
+	     item_type="consommable", rarity="rare", effect={"attack": 10}, consumable=True),
+	Item(name="Hache de guerre", description="Une lourde hache à deux mains.",
+	     item_type="arme", rarity="rare", effect={"attack": 15}, consumable=False),
+	Item(name="Casque en fer", description="Protège la tête des coups.",
+	     item_type="armure", rarity="commune", effect={"defense": 4}, consumable=False),
+	Item(name="Amulette du dragon", description="Une écaille de dragon qui donne force et protection.",
+	     item_type="accessoire", rarity="épique", effect={"attack": 15, "defense": 15}, consumable=False),
+	Item(name="Bâton de l'archimage", description="Le bâton d'un grand mage, qui augmente aussi les PV max.",
+	     item_type="arme", rarity="légendaire", effect={"attack": 120, "hp": 50}, consumable=False)
 ]
-ItemListDict = [Item.__dict__() for Item in ItemList]
+ItemListDict = [item.to_dict() for item in ItemList]
 
 
-RarityList = [Rarity.__dict__() for Rarity in [
+RarityList = [rarete.to_dict() for rarete in [
 	Rarity(name="commune", drop_rate=0.7),
 	Rarity(name="rare", drop_rate=0.25),
 	Rarity(name="épique", drop_rate=0.04),
 	Rarity(name="légendaire", drop_rate=0.01)
 ]]
 
-ScoresList = [ScoreDB.__dict__() for ScoreDB in [
+ScoresList = [score.to_dict() for score in [
 	ScoreDB(player_name="Player1", score=100),
 	ScoreDB(player_name="Player2", score=200),
 	ScoreDB(player_name="Player3", score=150)
@@ -109,22 +109,24 @@ EnemyList = [
 	MonsterDB(name="Gargouille", hp=160, defense=22,
 	          attack=20, dropable=[ItemList[4], ItemList[15]])
 ]
-EnemyListDict = [MonsterDB.__dict__() for MonsterDB in EnemyList]
+EnemyListDict = [monstre.to_dict() for monstre in EnemyList]
 
 
-VagueList = [VagueDB.__dict__() for VagueDB in [
+VagueList = [vague.to_dict() for vague in [
 	VagueDB(start_number=1, end_number=5, monsters=[EnemyList[0], EnemyList[1]]),
-	VagueDB(start_number=6, end_number=10, monsters=[EnemyList[3], EnemyList[9]]),
+	VagueDB(start_number=6, end_number=10,
+	        monsters=[EnemyList[3], EnemyList[9], EnemyList[10]]),
 	VagueDB(start_number=11, end_number=15,
-	        monsters=[EnemyList[4], EnemyList[5]]),
+	        monsters=[EnemyList[4], EnemyList[5], EnemyList[14]]),
 	VagueDB(start_number=16, end_number=20,
 	        monsters=[EnemyList[6], EnemyList[7]]),
-	VagueDB(start_number=21, end_number=25, monsters=[EnemyList[8]]),
-	VagueDB(start_number=26, end_number=30, monsters=[EnemyList[2]]),
+	VagueDB(start_number=21, end_number=25,
+	        monsters=[EnemyList[8], EnemyList[11], EnemyList[12]]),
+	VagueDB(start_number=26, end_number=30, monsters=[EnemyList[2], EnemyList[13]]),
 ]]
 
 
-DifficultyList = [difficulty.__dict__() for difficulty in [
+DifficultyList = [diff.to_dict() for diff in [
 	Difficulty(lap=1, health_multiplier=1.0, attack_multiplier=1.0,
 	           defense_multiplier=1.0, item_multiplier=1.0),
 	Difficulty(lap=2, health_multiplier=1.2, attack_multiplier=1.1,
@@ -164,47 +166,52 @@ Items = database["items"]
 rarities = database["rarities"]
 Saves = database["saves"]
 
-SavesList = [save.__dict__() for save in [
+# Sauvegardes d'exemple : une sauvegarde est faite au début d'une vague
+# (vague = score + 1, monstres de cette vague avec la difficulté de son tour, PV au maximum)
+SavesList = [save.to_dict() for save in [
 	SaveDB(
-		player_name="Player1",
+		player_name="Player4",
 		score=100,
 		equipe=[
-			CharacterSaveDB(name="Guerrier", hp=100, equipement=[
+			CharacterSaveDB(name="Guerrier", hp=100, attack=15, defense=10, equipement=[
 			                ItemList[1], ItemList[2]]),
-			CharacterSaveDB(name="Mage", hp=80, equipement=[ItemList[3]]),
-			CharacterSaveDB(name="Archer", hp=90, equipement=[ItemList[5]])
+			CharacterSaveDB(name="Mage", hp=80, attack=20, defense=5, equipement=[ItemList[3]]),
+			CharacterSaveDB(name="Archer", hp=90, attack=18, defense=7, equipement=[ItemList[5]])
 		],
 		monsters=[
-			MonsterSaveDB(name="Goblin", hp=50),
-			MonsterSaveDB(name="Orc", hp=120)
+			MonsterSaveDB(name="Troll", hp=360),
+			MonsterSaveDB(name="Spectre", hp=180),
+			MonsterSaveDB(name="Gargouille", hp=288)
 		],
 		inventaire=[ItemList[0], ItemList[0]]
 	),
 	SaveDB(
-		player_name="Player2",
+		player_name="Player5",
 		score=200,
 		equipe=[
-			CharacterSaveDB(name="Paladin", hp=110, equipement=[ItemList[4]]),
-			CharacterSaveDB(name="Sorcier", hp=60, equipement=[ItemList[16]]),
-			CharacterSaveDB(name="Voleur", hp=85, equipement=[ItemList[6]])
+			CharacterSaveDB(name="Paladin", hp=110, attack=14, defense=12, equipement=[ItemList[4]]),
+			CharacterSaveDB(name="Sorcier", hp=60, attack=25, defense=3, equipement=[ItemList[16]]),
+			CharacterSaveDB(name="Voleur", hp=85, attack=22, defense=8, equipement=[ItemList[6]])
 		],
 		monsters=[
-			MonsterSaveDB(name="Troll", hp=150),
-			MonsterSaveDB(name="Spectre", hp=100)
+			MonsterSaveDB(name="Loup-Garou", hp=594),
+			MonsterSaveDB(name="Minotaure", hp=726),
+			MonsterSaveDB(name="Liche", hp=660)
 		],
 		inventaire=[ItemList[12], ItemList[13]]
 	),
 	SaveDB(
-		player_name="Player3",
+		player_name="Player6",
 		score=150,
 		equipe=[
-			CharacterSaveDB(name="Chevalier", hp=120, equipement=[
-			                ItemList[7], ItemList[15]]),
-			CharacterSaveDB(name="Druide", hp=90, equipement=[ItemList[10]])
+			CharacterSaveDB(name="Chevalier", hp=120, attack=17, defense=15, equipement=[
+			                ItemList[7], ItemList[14]]),
+			CharacterSaveDB(name="Druide", hp=90, attack=18, defense=8, equipement=[ItemList[10]]),
+			CharacterSaveDB(name="Moine", hp=95, attack=19, defense=9, equipement=[])
 		],
 		monsters=[
-			MonsterSaveDB(name="Zombie", hp=70),
-			MonsterSaveDB(name="Squelette", hp=45)
+			MonsterSaveDB(name="Goblin", hp=135),
+			MonsterSaveDB(name="Orc", hp=324)
 		],
 		inventaire=[ItemList[0]]
 	)
