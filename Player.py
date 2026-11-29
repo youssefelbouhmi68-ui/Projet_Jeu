@@ -1,4 +1,5 @@
-from consumable import Consumable
+from Consumable import Consumable
+from equipable import Equipable
 
 TEAM_SIZE = 3
 
@@ -7,21 +8,21 @@ class Player:
 
 	def __init__(self, name):
 		self.name = name
-		self.score = 0                  # nombre de vagues survécues
-		self.team = []                  # liste de Character
-		self.inventory = []             # liste d'Item
+		self.score = 0
+		self.team = []
+		self.inventory = []
 
-	# Démarre une équipe vide
+	# Repart d'une équipe vide (les persos sont ensuite ajoutés avec PickCharacter)
 	def CreateTeam(self):
 		self.team = []
 
-	# Prend le perso numéro index dans available et l'ajoute à l'équipe
-	def PickCharacter(self, available, index):
+	# Ajoute le perso choisi dans VueSelectionEquipe à l'équipe
+	# Retourne le perso ajouté, ou None si l'équipe est déjà complète
+	def PickCharacter(self, character):
 		if len(self.team) >= TEAM_SIZE:
-			raise ValueError("L'équipe est déjà complète")
-		perso = available.pop(index)
-		self.team.append(perso)
-		return perso
+			return None
+		self.team.append(character)
+		return character
 
 	def IsTeamAlive(self):
 		for perso in self.team:
@@ -32,19 +33,18 @@ class Player:
 	def CheckInventory(self):
 		return self.inventory
 
-	# Consumable : utilisé puis supprimé de l'inventaire
-	# Equipable : équipé (l'ancien objet de l'emplacement retourne dans l'inventaire)
+	# target = le perso choisi dans VueInventaire
+	# Consumable : utilisé puis retiré de l'inventaire
+	# Equipable : équipé (l'ancien objet du même emplacement retourne dans l'inventaire)
 	def UseItem(self, item, target):
 		if item not in self.inventory:
-			raise ValueError(f"{item.name} n'est pas dans l'inventaire")
+			return
 		self.inventory.remove(item)
-
 		if isinstance(item, Consumable):
-			return item.Use(target)
-
-		ancien = target.GetEquipment(item.item_type)
-		if ancien is not None:
-			target.UnequipItem(ancien)
-			self.inventory.append(ancien)
-		target.EquipItem(item)
-		return f"{target.name} équipe {item.name}"
+			item.Use(target)
+		elif isinstance(item, Equipable):
+			ancien = target.GetEquipment(item.item_type)
+			if ancien is not None:
+				target.UnequipItem(ancien)
+				self.inventory.append(ancien)
+			target.EquipItem(item)
