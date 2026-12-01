@@ -61,6 +61,7 @@ Jeu_projet/
 ├── db_init.py             # Remplit la base game_db
 ├── uml.md                 # Diagramme de classes UML (Mermaid)
 ├── schema_jeu.excalidraw  # Schéma de la base de données et du déroulement
+├── schema_jeu.png         # Image du schéma (visible directement sur GitHub)
 ├── tests/
 │   └── test_models.py     # Tests unitaires (sans MongoDB)
 ├── sql/                   # Base de données en SQL (SQLite)
@@ -90,6 +91,11 @@ Jeu_projet/
 
 Dans une sauvegarde, chaque personnage de `equipe` a `name, hp, attack, defense, equipement` :
 `attack` et `defense` sont ses stats de base (avec l'Élixir de force s'il en a bu), sans l'équipement.
+
+Schéma de la base de données et du déroulement d'une partie (source modifiable : `schema_jeu.excalidraw`,
+à ouvrir sur [excalidraw.com](https://excalidraw.com)) :
+
+![Schéma de la base de données et du déroulement](schema_jeu.png)
 
 ## Base de données SQL (SQLite)
 
