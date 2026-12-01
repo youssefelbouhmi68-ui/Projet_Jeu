@@ -141,7 +141,6 @@ class TestCharacter(unittest.TestCase):
 
 
 class TestPlayer(unittest.TestCase):
-
 	def test_equipe_complete(self):
 		joueur = Player("Bob")
 		joueur.CreateTeam()
