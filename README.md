@@ -4,6 +4,9 @@ Jeu en ligne de commande en Python orienté objet. Les personnages, les monstres
 la difficulté, les scores et les sauvegardes sont stockés dans MongoDB.
 Le joueur compose une équipe de 3 personnages et affronte des vagues de monstres jusqu'à la défaite.
 
+La base de données existe aussi en SQL (SQLite) : scripts dans le dossier `sql/` et base prête à
+l'emploi dans `db.db` (voir [Base de données SQL](#base-de-données-sql-sqlite)).
+
 ## Prérequis
 
 - Python >= 3.8
@@ -60,6 +63,14 @@ Jeu_projet/
 ├── schema_jeu.excalidraw  # Schéma de la base de données et du déroulement
 ├── tests/
 │   └── test_models.py     # Tests unitaires (sans MongoDB)
+├── sql/                   # Base de données en SQL (SQLite)
+│   ├── schema.sql         # Création des 14 tables
+│   ├── data.sql           # Données du jeu (mêmes données que db_init.py)
+│   ├── init.sql           # Export SQL du diagramme drawDB
+│   ├── BDD_Jeu_de_combat_par_vagues.md  # Diagramme des tables (Mermaid)
+│   └── README.md          # Détail des tables et correspondance MongoDB -> SQL
+├── db.db                  # Base SQLite créée avec sql/schema.sql et sql/data.sql
+├── sqlite3.exe            # Programme SQLite pour Windows (ouvrir ou recréer db.db)
 ├── requirements.txt
 └── README.md
 ```
@@ -79,6 +90,30 @@ Jeu_projet/
 
 Dans une sauvegarde, chaque personnage de `equipe` a `name, hp, attack, defense, equipement` :
 `attack` et `defense` sont ses stats de base (avec l'Élixir de force s'il en a bu), sans l'équipement.
+
+## Base de données SQL (SQLite)
+
+La base `game_db` a été traduite en SQL : chaque collection devient une table, et chaque liste d'un
+document (`dropable`, `monsters`, `equipe`, `equipement`, `inventaire`) devient une table de liaison.
+Cela donne 14 tables reliées par des clés étrangères. Le jeu, lui, utilise toujours MongoDB.
+
+- `db.db` : la base SQLite déjà remplie (14 tables, toutes les données du jeu).
+- `sql/schema.sql` et `sql/data.sql` : les scripts qui créent et remplissent la base.
+- `sql/README.md` : le détail des tables et le diagramme.
+
+Ouvrir la base avec `sqlite3.exe` (Windows) :
+
+```powershell
+.\sqlite3.exe db.db
+```
+
+Recréer `db.db` à partir des scripts :
+
+```powershell
+.\sqlite3.exe db.db ".read sql/schema.sql" ".read sql/data.sql"
+```
+
+Le diagramme des tables est aussi dans drawDB : **Fichier → Importer depuis SQL**, puis `sql/schema.sql`.
 
 ## Déroulement d'une partie
 
