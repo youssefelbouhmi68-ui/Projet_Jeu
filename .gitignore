@@ -1,6 +1,3 @@
 __pycache__/
 *.pyc
 .venv/
-
-# Programme SQLite pour Windows : à installer sur chaque PC
-sqlite3.exe
