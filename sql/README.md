@@ -7,6 +7,7 @@ Traduction en SQL (SQLite) de la base MongoDB `game_db` décrite dans le README 
 | `schema.sql` | Création des 14 tables (`CREATE TABLE`), clés primaires et étrangères, contraintes |
 | `data.sql`   | Les données du jeu (mêmes données que `db_init.py`) : personnages, monstres, objets, vagues... |
 | `init.sql`   | Export SQL du diagramme drawDB : les mêmes tables, créées avec `CREATE TABLE IF NOT EXISTS` (ne supprime rien) |
+| `BDD_Jeu_de_combat_par_vagues.md` | Diagramme des tables exporté depuis drawDB (Mermaid, affiché directement par GitHub) |
 
 ## Utilisation
 
